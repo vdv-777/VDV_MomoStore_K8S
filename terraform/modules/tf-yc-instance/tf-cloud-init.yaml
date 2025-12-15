@@ -1,0 +1,14 @@
+#cloud-config
+groups:
+  - momo
+
+users:
+  - name: momo
+    gecos: momo
+    shell: /bin/bash
+    primary_group: momo
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    groups: sudo
+    lock_passwd: false
+    ssh_authorized_keys:
+     - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDWPrjW55i9CCnJV2Hd/vW5Z9ToDxWHOu0HCuoFM5ELOcjDxawlGmRncQ2R90neda/09zTTx3Kr4cuQ4BxrJhBqComMqO7rqZWSng1zSimIQA4g2pbYKHdRY38onKPtqXBCVz12brCfElXvOj0iHiJMnldmG0sTYFAbwr8OTvCN88LqVoAW9VlbBArTvdWCsV8hH57KJV+xXvDfLwJiuPCHEHvEHDE8b5XwUkGYUytodPIZQ3mlK94vB0abFe7NZKs749T0sdNCY4rjVJHVlFvaQsugeIKtq0waJW83i661feiijbXYZqm5uTKlst9lKWW3lZVJMH7GiVlCKZVWHmAJ3v+J6qBg8dYxrbVbxkvYhpos0oyAM9oSMVpmuF++Nyz2+RDZXu8s8ycpmz2wHUQkWIm4EITJW6jcKG7LMsTN8ysJB1ucSCQWMK0s/W6vlonRWVvMeY7neep1T4yCN7LjcYd0St85NrBKYFQGdiLUNS67S7RGxLTkBPn1RMEnQgU= vdv777@momo-vm-2-2-20

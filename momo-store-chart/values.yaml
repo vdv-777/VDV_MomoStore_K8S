@@ -1,0 +1,43 @@
+# Default values for momo-store.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+global:
+  imageRegistry: gitlab.praktikum-services.ru:5050/std-ext-017-42/momo-store 
+  backendName: backend
+  backendPort: 8081
+  dockerConfigJson: ""
+
+frontend:
+  name: frontend
+  revisionHistoryLimit: 6
+  replicas: 1
+  image:
+    name: momo-frontend
+    tag: $FRONT_VER
+  resources:
+    requests:
+      memory: "64Mi"
+      cpu: 0.1
+    limits:
+      memory: "512Mi"
+      cpu: 0.5
+  port: 8080
+  fqdn: ""
+
+backend:
+  revisionHistoryLimit: 6
+  replicas: 1
+  image:
+    name: momo-backend
+    tag: $BACK_VER
+  rollingUpdate:
+    maxUnavailable: 1
+    maxSurge: "20%"
+  resources:
+    requests:
+      memory: "64Mi"
+      cpu: 0.2
+    limits:
+      memory: "512Mi"
+      cpu: 0.7

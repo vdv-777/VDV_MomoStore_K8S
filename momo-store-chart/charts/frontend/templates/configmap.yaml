@@ -1,0 +1,42 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Chart.Name }}-{{ .Release.Name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "momo-store.labels" . | nindent 4 }}
+data:
+  front.conf: |
+    server {
+      listen {{ .Values.port }};
+      recursive_error_pages on;
+      proxy_intercept_errors on;
+
+      root /app/frontend;
+      index	index.html;
+
+       # определить страницу ошибки
+      error_page 404 = @notfound;
+
+       # работает фронт
+      location / {
+        try_files $uri $uri/ @backend;
+      }
+
+       # Перенаправление на бекэнд
+      location @backend {
+        proxy_pass http://{{ .Values.global.backendName }}-momo:{{ .Values.global.backendPort }};
+      }
+
+       # расположение страницы ошибки для редиректа
+      location @notfound {
+        return 301 https://{{ .Values.fqdn }};
+      }
+
+      location /stub_status {
+        allow 127.0.0.1;
+        deny all;
+        stub_status on;
+      }
+    }

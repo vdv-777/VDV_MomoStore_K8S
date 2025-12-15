@@ -1,0 +1,15 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Values.name }}-momo
+  labels:
+    app: {{ .Values.name }}-momo
+spec:
+  type: ClusterIP
+  ports:
+    - port: {{ .Values.port }}
+      protocol: TCP
+      targetPort: {{ .Values.port }}
+  selector:
+    app: {{ .Values.name }}

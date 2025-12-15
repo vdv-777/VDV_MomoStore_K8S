@@ -1,0 +1,14 @@
+apiVersion: v2
+name: momo-store
+description: Momo Store Helm chart for Kubernetes
+
+type: application
+
+version: "$VERSION"
+appVersion: "latest"
+
+dependencies:
+#  - name: backend
+#    version: $BACK_VER
+  - name: frontend
+    version: $FRONT_VER

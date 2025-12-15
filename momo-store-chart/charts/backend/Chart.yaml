@@ -1,0 +1,9 @@
+apiVersion: v2
+name: backend
+description: Backend Helm chart for Kubernetes
+
+type: application
+
+version: $BACK_VER
+
+appVersion: "latest"
